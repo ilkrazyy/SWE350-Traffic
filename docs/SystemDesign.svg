@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="185pt" viewBox="0 0 480 185"><defs><marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z"/></marker></defs>
+<rect x="149" y="3" width="182" height="28" rx="1" stroke="black" fill="white"/>
+<text x="240.0" y="21.0" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">ARM HPS • main.c</text>
+<rect x="4" y="52" width="112" height="36" rx="1" stroke="black" fill="white"/>
+<text x="60.0" y="67.0" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">buttons.c</text>
+<text x="60.0" y="81.0" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">Debounce</text>
+<path stroke="black" fill="none" d="M240 31 V41 H60 V51" marker-end="url(#a)"/>
+<rect x="124" y="52" width="112" height="36" rx="1" stroke="black" fill="white"/>
+<text x="180.0" y="67.0" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">traffic.c</text>
+<text x="180.0" y="81.0" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">State machine</text>
+<path stroke="black" fill="none" d="M240 31 V41 H180 V51" marker-end="url(#a)"/>
+<rect x="244" y="52" width="112" height="36" rx="1" stroke="black" fill="white"/>
+<text x="300.0" y="67.0" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">logger.c</text>
+<text x="300.0" y="81.0" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">CSV and console</text>
+<path stroke="black" fill="none" d="M240 31 V41 H300 V51" marker-end="url(#a)"/>
+<rect x="364" y="52" width="112" height="36" rx="1" stroke="black" fill="white"/>
+<text x="420.0" y="67.0" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">board.c</text>
+<text x="420.0" y="81.0" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">I/O interface</text>
+<path stroke="black" fill="none" d="M240 31 V41 H420 V51" marker-end="url(#a)"/>
+<rect x="4" y="113" width="130" height="34" rx="1" stroke="black" fill="white"/>
+<text x="69.0" y="127.0" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">Simulation stub</text>
+<text x="69.0" y="141.0" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">Synthetic inputs</text>
+<rect x="155" y="113" width="137" height="34" rx="1" stroke="black" fill="white"/>
+<text x="223.5" y="127.0" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">Optional KEY driver</text>
+<text x="223.5" y="141.0" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">Read one byte</text>
+<rect x="322" y="113" width="154" height="34" rx="1" stroke="black" fill="white"/>
+<text x="399.0" y="127.0" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">Memory-mapped I/O</text>
+<text x="399.0" y="141.0" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">KEY, SW, LEDR, HEX</text>
+<path stroke="black" fill="none" d="M420 88 V100 H69 V112" marker-end="url(#a)"/>
+<path stroke="black" fill="none" d="M420 88 V100 H223 V112" marker-end="url(#a)"/>
+<path stroke="black" fill="none" d="M420 88 V100 H399 V112" marker-end="url(#a)"/>
+<rect x="155" y="162" width="321" height="21" rx="1" stroke="black" fill="white"/>
+<text x="315.5" y="176.5" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">FPGA • selected peripheral register map</text>
+<path stroke="black" fill="none" d="M223 147 V161" marker-end="url(#a)"/>
+<path stroke="black" fill="none" d="M399 147 V161" marker-end="url(#a)"/>
+</svg>

@@ -1,8 +1,8 @@
 // Main-loop flowchart for Release 3 hardware and host simulation.
 digraph Flow {
   graph [bgcolor="white", nodesep=0.31, ranksep=0.31, pad=0.12];
-  node [shape=box, fontname="DejaVu Sans", fontsize=13, style="rounded,filled", fillcolor="#f4f6f9", color="#393939", margin="0.13,0.07"];
-  edge [fontname="DejaVu Sans", fontsize=11, color="#464646", arrowsize=0.7];
+  node [shape=box, fontname="Times New Roman", fontsize=12, fontcolor="black", style="rounded,filled", fillcolor="#f4f6f9", color="#393939", margin="0.13,0.07"];
+  edge [fontname="Times New Roman", fontsize=12, fontcolor="black", color="#464646", arrowsize=0.7];
   start [shape=oval, label="Validate options and open selected input path"];
   idle [label="Write idle output and seed the key filter"];
   stop [shape=diamond, label="Stop or error?"];

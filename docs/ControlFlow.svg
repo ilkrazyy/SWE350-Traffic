@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="320pt" viewBox="0 0 480 320"><defs><marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z"/></marker></defs>
+<rect x="50" y="3" width="255" height="26" rx="12" stroke="black" fill="white"/>
+<text x="177.5" y="20.0" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">Validate options and open the board</text>
+<rect x="50" y="52" width="255" height="26" rx="1" stroke="black" fill="white"/>
+<text x="177.5" y="69.0" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">Write idle output and initialize debounce</text>
+<path stroke="black" fill="none" d="M177 29 V51" marker-end="url(#a)"/>
+<path stroke="black" fill="none" d="M177 78 V95" marker-end="url(#a)"/>
+<path d="M177 96 L286 119 L177 142 L68 119Z" stroke="black" fill="white"/>
+<text x="177" y="123" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">Stop or failure?</text>
+<rect x="322" y="97" width="155" height="44" rx="12" stroke="black" fill="white"/>
+<text x="399.5" y="116.0" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">Set final outputs</text>
+<text x="399.5" y="130.0" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">and release resources</text>
+<path stroke="black" fill="none" d="M286 119 H321" marker-end="url(#a)"/>
+<text x="303" y="111" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">Yes</text>
+<path stroke="black" fill="none" d="M177 142 V161" marker-end="url(#a)"/>
+<text x="192" y="155" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">No</text>
+<rect x="50" y="162" width="255" height="26" rx="1" stroke="black" fill="white"/>
+<text x="177.5" y="179.0" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">Read clock, switches and pushbuttons</text>
+<path stroke="black" fill="none" d="M177 188 V202" marker-end="url(#a)"/>
+<path d="M177 203 L286 226 L177 249 L68 226Z" stroke="black" fill="white"/>
+<text x="177" y="230" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">I/O check?</text>
+<path stroke="black" fill="none" d="M286 226 H321" marker-end="url(#a)"/>
+<text x="303" y="218" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">Yes</text>
+<rect x="322" y="206" width="155" height="40" rx="1" stroke="black" fill="white"/>
+<text x="399.5" y="223.0" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">Log raw input</text>
+<text x="399.5" y="237.0" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">changes</text>
+<path stroke="black" fill="none" d="M177 249 V265" marker-end="url(#a)"/>
+<text x="191" y="261" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">No</text>
+<rect x="50" y="266" width="255" height="34" rx="1" stroke="black" fill="white"/>
+<text x="177.5" y="280.0" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">Debounce, advance the state,</text>
+<text x="177.5" y="294.0" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">update LEDs and HEX, and log events</text>
+<path stroke="black" fill="none" d="M399 246 V282 H317 V314 H13 V119 H67" marker-end="url(#a)"/>
+<path stroke="black" fill="none" d="M177 300 V313" marker-end="url(#a)"/>
+<text x="81" y="309" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">Wait 10 ms</text>
+<path stroke="black" fill="none" d="M305 16 H399 V96" marker-end="url(#a)"/>
+<text x="396" y="9" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#000000">Open failed</text>
+</svg>

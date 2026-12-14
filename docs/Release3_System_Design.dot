@@ -1,10 +1,10 @@
 // UML component diagram for the Release 3 HPS and FPGA interfaces.
 digraph System {
   graph [rankdir=LR, bgcolor="white", nodesep=0.34, ranksep=0.52, pad=0.11];
-  node [shape=component, fontname="DejaVu Sans", fontsize=13, style=filled, fillcolor="#f4f6f9", color="#393939", margin="0.16,0.09"];
-  edge [fontname="DejaVu Sans", fontsize=11, color="#464646", arrowsize=0.7];
+  node [shape=component, fontname="Times New Roman", fontsize=12, fontcolor="black", style=filled, fillcolor="#f4f6f9", color="#393939", margin="0.16,0.09"];
+  edge [fontname="Times New Roman", fontsize=12, fontcolor="black", color="#464646", arrowsize=0.7];
   subgraph cluster_hps {
-    label="ARM HPS running Linux"; fontname="DejaVu Sans"; fontsize=15; color="#707070";
+    label="ARM HPS running Linux"; fontname="Times New Roman"; fontsize=12; fontcolor="black"; color="#707070";
     app [label="main.c\nApplication loop"];
     traffic [label="traffic.c\nTraffic state machine"];
     buttons [label="buttons.c\nDebounce filter"];
@@ -17,7 +17,7 @@ digraph System {
     board -> fake [label="Simulation"];
   }
   subgraph cluster_fpga {
-    label="Selected FPGA image"; fontname="DejaVu Sans"; fontsize=15; color="#707070";
+    label="Selected FPGA image"; fontname="Times New Roman"; fontsize=12; fontcolor="black"; color="#707070";
     key [label="KEY PIO\nTraffic request and reset"];
     ports [label="SW, LEDR and HEX PIO\nSwitches, LEDs and display"];
   }
