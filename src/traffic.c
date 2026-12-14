@@ -60,7 +60,7 @@ uint32_t traffic_step(Traffic *traffic, const TrafficInputs *inputs, uint64_t no
     bool demo = (inputs->switches & SW_DEMO) != 0;
     TrafficState next;
 
-    if (traffic->state < STATE_IDLE || traffic->state >= STATE_COUNT) {
+    if ((unsigned int)traffic->state >= (unsigned int)STATE_COUNT) {
         traffic_fault(traffic, now_ms);
         return EVENT_STATE;
     }
@@ -183,5 +183,5 @@ const char *traffic_state_name(TrafficState state)
         "IDLE", "ALL_RED", "GREEN", "YELLOW", "WALK", "CLEARANCE",
         "EMERGENCY", "FAULT", "SHUTDOWN"
     };
-    return state >= STATE_IDLE && state < STATE_COUNT ? names[state] : "INVALID";
+    return (unsigned int)state < (unsigned int)STATE_COUNT ? names[state] : "INVALID";
 }
