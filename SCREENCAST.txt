@@ -39,3 +39,8 @@ Suggested frames in order (commands are in README.txt)
 
 Save the full video plus io_check.csv and release3_board.csv. If capturing
 separately, start both recordings before a single visible SW0 toggle to sync.
+
+LCD extension
+Show src/lcd.c and the --lcd option. Frame the small LCD, HEX and LEDs
+together. Capture WAIT after KEY0, WALK / CROSS NOW with 07, RED / FINISH
+ONLY with 03 and the EMERGENCY override. Record actual values and timestamps.

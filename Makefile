@@ -8,9 +8,9 @@ KDIR ?= /lib/modules/$(shell uname -r)/build
 CPPFLAGS += -Iinclude -D_POSIX_C_SOURCE=200809L -D_FILE_OFFSET_BITS=64
 CFLAGS ?= -std=c99 -Wall -Wextra -pedantic -Werror -O2 -g
 LDLIBS += -lrt
-SOURCES = src/main.c src/traffic.c src/buttons.c src/board.c src/logger.c
+SOURCES = src/main.c src/traffic.c src/buttons.c src/board.c src/logger.c src/lcd.c
 OBJECTS = $(SOURCES:src/%.c=build/%.o)
-TEST_SOURCES = tests/test_release.c src/traffic.c src/buttons.c src/board.c src/logger.c
+TEST_SOURCES = tests/test_release.c src/traffic.c src/buttons.c src/board.c src/logger.c src/lcd.c
 HEADERS = $(wildcard include/*.h)
 
 .PHONY: all clean test smoke sanitize debug driver driver-clean
@@ -27,8 +27,9 @@ build/test_release: $(TEST_SOURCES) $(HEADERS) Makefile
 	mkdir -p build
 	$(HOSTCC) $(CPPFLAGS) $(CFLAGS) $(TEST_SOURCES) $(LDLIBS) -o $@
 
-test: build/test_release
+test: build/test_release build/test_lcd
 	./build/test_release
+	./build/test_lcd
 
 smoke: traffic_sim
 	python3 tests/test_smoke.py ./traffic_sim
@@ -74,3 +75,7 @@ verify: all legacy test check-map smoke smoke-course
 tests/test_release.c:
 	@echo "Missing tests/test_release.c. Copy the complete tests folder or extract the board archive."
 	@exit 1
+
+build/test_lcd: tests/test_lcd.c src/board.c src/traffic.c src/lcd.c $(HEADERS) Makefile
+	mkdir -p build
+	$(HOSTCC) $(CPPFLAGS) $(CFLAGS) tests/test_lcd.c src/board.c src/traffic.c src/lcd.c $(LDLIBS) -o $@

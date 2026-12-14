@@ -82,7 +82,7 @@ class Session:
 def functional_session(directory):
     """Run a crossing and overrides through the executable, not just the engine."""
     global passed
-    session = Session(["--simulate", "--log", "functional.csv"], directory)
+    session = Session(["--simulate", "--lcd", "--log", "functional.csv"], directory)
     try:
         session.wait_line("Release 3 | SIMULATION - NO PHYSICAL I/O")
         session.send("demo on")
@@ -104,6 +104,11 @@ def functional_session(directory):
         session.wait_line("STATUS IDLE", after=index)
         session.send("quit")
         session.finish()
+        for message in ("GREEN | DO NOT WALK", "GREEN | WAIT", "YELLOW | WAIT",
+                        "RED | WAIT", "WALK | CROSS NOW", "RED | FINISH ONLY",
+                        "EMERGENCY | DO NOT WALK", "IDLE | DO NOT WALK"):
+            require("LCD PREVIEW | " + message in session.lines, "Missing LCD state " + message)
+        print("PASS LCD crossing, queued request, clearance and emergency")
         rows = list(csv.DictReader((Path(directory) / "functional.csv").open()))
         require(all(row["mode"] == "SIMULATION" for row in rows), "Incorrect mode label")
         require({"GREEN", "YELLOW", "WALK", "CLEARANCE", "EMERGENCY", "SHUTDOWN"}.issubset(

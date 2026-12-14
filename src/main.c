@@ -5,6 +5,7 @@
  * Production hardware mode reads the FPGA; simulation mode uses documented fake inputs.
  */
 #include "board.h"
+#include "lcd.h"
 #include "board_config.h"
 #include "buttons.h"
 #include "config.h"
@@ -26,6 +27,7 @@ typedef struct {
     const char *log_path;
     uint64_t run_ms;
     bool io_check;
+    bool lcd;
     bool show_map;
     bool help;
 } Options;
@@ -88,6 +90,7 @@ static void print_usage(const char *program)
     printf("  --io-check           hold idle outputs and print raw input changes\n");
     printf("  --log FILE           append event history (default " DEFAULT_LOG_PATH ")\n");
     printf("  --seconds N          stop after N seconds (1 through %lu)\n", MAX_RUN_SECONDS);
+    printf("  --lcd                DE10-Standard LCD phase and pedestrian prompt (preview in simulation)\n");
     printf("  --no-hex             skip HEX registers for an image without HEX PIO\n");
     printf("  --keys-active-low    use 0 for a pressed key register bit\n");
     printf("  --hex-active-low     use 0 for a lit segment\n");
@@ -121,6 +124,8 @@ static int parse_options(int argc, char **argv, Options *options)
             options->io_check = true;
         } else if (strcmp(argv[i], "--show-map") == 0) {
             options->show_map = true;
+        } else if (strcmp(argv[i], "--lcd") == 0) {
+            options->lcd = true;
         } else if (strcmp(argv[i], "--no-hex") == 0) {
             options->board.use_hex = false;
         } else if (strcmp(argv[i], "--keys-active-low") == 0) {
@@ -346,6 +351,9 @@ int main(int argc, char **argv)
     // Apply the idle output before reading any controls, then seed debounce.
     output = traffic_output(&traffic, now_ms);
     (void)board_write(&board, &output);
+    if (options.lcd && lcd_start(board.memory_fd, options.board.simulate) != 0)
+        perror("LCD unavailable, continuing with LED and HEX");
+    lcd_update(&traffic);
     if (board_read(&board, now_ms, &input) == -1) {
         failure = "INPUT_ERROR";
     } else {
@@ -387,6 +395,7 @@ int main(int argc, char **argv)
             events = traffic_step(&traffic, &normalized, now_ms);
             output = traffic_output(&traffic, now_ms);
             if (board_write(&board, &output)) show_status = true;
+            lcd_update(&traffic);
             record_events(&logger, events, &traffic, input.switches, now_ms);
             if (traffic.state == STATE_FAULT) {
                 failure = "STATE_ERROR";
@@ -410,6 +419,7 @@ int main(int argc, char **argv)
     output = traffic_output(&traffic, now_ms);
     (void)board_write(&board, &output);
     logger_event(&logger, failure ? failure : "SHUTDOWN", &traffic, input.switches, now_ms);
+    lcd_stop();
     if (board_close(&board) == -1) {
         perror("Board cleanup");
         result = EXIT_FAILURE;

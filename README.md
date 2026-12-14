@@ -33,3 +33,9 @@ Follow the [board setup and recording instructions](README.txt) before accessing
 - [Screencast guide](SCREENCAST.txt)
 
 Physical board measurements and the narrated demonstration are pending. The simulation transcripts document host runs only.
+
+## Optional DE10-Standard LCD
+
+Add `--lcd` to the working hardware command to display the traffic phase and a pedestrian instruction on the separate 128 × 64 LCD. The two rightmost HEX digits keep counting down. See [setup and SPI ownership](README.txt) before use. Run `./traffic_sim --simulate --lcd` for a text preview.
+
+![Software-rendered LCD frames](docs/DE10LCD.png)

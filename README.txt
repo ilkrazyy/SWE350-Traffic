@@ -114,3 +114,22 @@ prints "CSV logging disabled" for a missing directory. Check the summaries.
 The optional make sanitize requires sanitizer support in the host compiler.
 The DOT files are editable Graphviz source. For example:
   dot -Tpng docs/Release3_System_Design.dot -o system.png
+
+7. Optional LCD on the FPGA Academy DE10-Standard
+Use the physical LCD only if SPI0 and the LCD pins are available for this
+program. Stop other LCD demos first. No firmware changes are required.
+From the newly extracted directory run:
+  make clean && make all test
+  ./traffic_sim --hardware --map-confirmed --lcd --log lcd_board.csv
+
+For a terminal-only preview use ./traffic_sim --simulate --lcd instead.
+The standard FPGA HEX1 and HEX0 countdown stays active. LCD messages change
+on phase changes and KEY0 requests. WAIT means a request is queued. Only
+WALK / CROSS NOW permits a new crossing in this classroom simulation.
+RED / FINISH ONLY is the clearance interval. See docs/Recording_Guide.docx.
+
+If the LCD reports busy, do not unload active kernel drivers. Omit --lcd
+to run the original demonstration. Check for an SPI driver with:
+  ls -l /sys/bus/platform/devices/*fff00000*/driver
+  ls /dev/spidev* /dev/*lcd*
+The preview and unit tests exercise the renderer without accessing a panel.
