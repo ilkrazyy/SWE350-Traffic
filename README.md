@@ -6,7 +6,7 @@ The ARM HPS reads switches and pushbuttons, advances the traffic controller and 
 
 ## Milestone 4 submission
 
-Open [the hardware demonstration](evidence/Milestone4Demo.mp4) or download the MP4 from GitHub. The recording is muted. [Screenshots](evidence/frames) and host logs are available in this repository.
+**[Watch the Milestone 4 screencast on Google Drive](https://drive.google.com/file/d/1jE2Rz9_J0Spjd-JfpICjgg8GkrSO8BL7/view?usp=sharing)**
 
 In `SubmissionMilestone4.zip`, open `Milestone4Evidence/de10_traffic_release3/`. This folder corresponds to the repository root. The [technical design](docs/Technical_Design_Specification.docx), [test plan](docs/Test_Plan.docx) and [README](README.txt) are also provided separately for Halo.
 
@@ -38,7 +38,7 @@ Follow the [board setup and recording instructions](README.txt) before accessing
 - [Automated tests](tests) and [host validation output](evidence/host_validation.txt)
 - [Screencast guide](SCREENCAST.txt)
 
-[Watch or download the muted hardware demonstration](evidence/Milestone4Demo.mp4). The [paired screenshots](evidence/frames) show the LCD, HEX countdown and terminal. The test plan reports measured hardware intervals separately from host tests.
+The [original muted hardware clip](evidence/Milestone4Demo.mp4) is retained for the timestamps in the test plan. The [paired screenshots](evidence/frames) show the LCD, HEX countdown and terminal. The test plan reports measured hardware intervals separately from host tests.
 
 ## Optional DE10-Standard LCD
 

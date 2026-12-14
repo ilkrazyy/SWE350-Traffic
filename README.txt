@@ -2,10 +2,8 @@ DE10 Traffic Signal Simulator | Kainoa Yee | SWE-350
 Milestone 4 • Embedded Application Release 3 • December 13, 2026
 
 Git repository URL: https://github.com/ilkrazyy/SWE350-Traffic
-Hardware screencast (muted)
-https://github.com/ilkrazyy/SWE350-Traffic/blob/main/evidence/Milestone4Demo.mp4
-Open the video on GitHub or select Download raw file. The video and
-screenshots are online in the evidence folder, outside the ZIP.
+Milestone 4 screencast
+https://drive.google.com/file/d/1jE2Rz9_J0Spjd-JfpICjgg8GkrSO8BL7/view?usp=sharing
 
 SubmissionMilestone4.zip contains Milestone4Evidence/de10_traffic_release3/.
 That folder corresponds to the GitHub repository root. The two reports
