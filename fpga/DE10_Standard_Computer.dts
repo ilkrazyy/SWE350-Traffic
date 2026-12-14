@@ -1,0 +1,54 @@
+/* SWE-350 Release 3 | FPGA region from swe350_mm.dts, offsets from address_map_arm.h */
+/dts-v1/;
+/plugin/;
+
+/ {
+	fragment@0 {
+		target-path = "/soc/base-fpga-region";
+		#address-cells = <2>;
+		#size-cells = <1>;
+
+		__overlay__ {
+			#address-cells = <2>;
+			#size-cells = <1>;
+
+
+			firmware-name = "DE10_Standard_Computer.rbf";
+
+
+			swe350_peripherals {
+				compatible = "simple-bus";
+				#address-cells = <1>;
+				#size-cells = <1>;
+				ranges = <0x00000000 0x00000000 0xff200000 0x00200000>;
+				status = "disabled";
+
+				led_pio@0 {
+					compatible = "gcu,swe350-pio";
+					reg = <0x00000000 0x10>;
+					status = "disabled";
+				};
+				hex3_0_pio@20 {
+					compatible = "gcu,swe350-pio";
+					reg = <0x00000020 0x10>;
+					status = "disabled";
+				};
+				hex5_4_pio@30 {
+					compatible = "gcu,swe350-pio";
+					reg = <0x00000030 0x10>;
+					status = "disabled";
+				};
+				dipsw_pio@40 {
+					compatible = "gcu,swe350-pio";
+					reg = <0x00000040 0x10>;
+					status = "disabled";
+				};
+				button_pio@50 {
+					compatible = "gcu,swe350-pio";
+					reg = <0x00000050 0x10>;
+					status = "disabled";
+				};
+			};
+		};
+	};
+};

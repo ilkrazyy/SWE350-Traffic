@@ -1,0 +1,41 @@
+Milestone 4 | Recording and screenshot guide
+Record a narrated screen walkthrough and a clear view of the DE10. Keep
+the terminal and board visible together during the hardware portion.
+The assignment requires a screencast. These frame suggestions are for
+documenting the tests. There is no stated screenshot count.
+
+Walkthrough
+1. Show Makefile targets and the two profiles in include/board_config.h.
+   Compare the standard DTS with fpga/reference/address_map_arm.h. Explain
+   why a DTBO needs a matching RBF. Show check_board.sh and the update
+   checks in load_standard.sh without reloading a working board.
+2. Open src/main.c. Explain argument validation, 10 ms polling, monotonic
+   time and shutdown. Show board.c mapping, snapshot reads, simulated
+   input, digit packing and output caching. Point to the matching headers.
+3. Show driver/de10_traffic_keys.c and key_device.h. The optional driver
+   reserves the KEY word and returns one byte. State which route you use.
+4. In buttons.c explain 30 ms debounce. In traffic.c and config.h show
+   emergency priority, request latching, state durations and output masks.
+5. In logger.c show RAW rows, old-header protection and output flushing.
+   Explain tests/test_release.c, test_smoke.py and check_overlay.py.
+   Show actual results, then switch to the SSH terminal and physical board.
+
+Suggested frames in order (commands are in README.txt)
+01  Show uname, make test summary, sh check_board.sh and selected APP map.
+02  Show --io-check with SW0, SW1 and SW2 individually giving 1, 2 and 4.
+    Press KEY0 and KEY1 separately. Show normalized 1 and 2 and release 0.
+03  Start functional mode with switches down. Capture IDLE and dashes.
+    Raise SW0. Show ALL_RED then GREEN 0x041 and the normal countdown.
+04  During GREEN press KEY0. Show REQUEST, pending=1 and LEDR 0x051.
+    Press again after releasing. Show that a second walk is not queued.
+05  Keep recording through YELLOW 0x052 and ALL_RED 0x054 with pending=1.
+06  Capture WALK 0x00c and 07, then CLEARANCE 0x044 and return to GREEN.
+07  Press KEY1 during GREEN. Capture RESET, ALL_RED and 02.
+08  Raise SW1 while SW0 stays on. Show EMERGENCY 0x064 and dashes.
+    Lower SW1 and capture ALL_RED before GREEN.
+09  Lower SW0. Raise SW2, then SW0. Show 01 all red, 02 green and 01
+    yellow. Lower SW0 to return to IDLE. Press Ctrl+C and show SHUTDOWN,
+    LEDs 2 and 6, and a blank countdown. Show tail -n 35 release3_board.csv.
+
+Save the full video plus io_check.csv and release3_board.csv. If capturing
+separately, start both recordings before a single visible SW0 toggle to sync.

@@ -1,0 +1,122 @@
+CSV logging disabled: No such file or directory
+PASS 01 Startup outputs
+PASS 02 Enable and timer boundary
+PASS 03 Normal cycle
+PASS 04 Request waits for red
+PASS 05 Duplicate request
+PASS 06 Request at red deadline
+PASS 07 Walk and clearance
+PASS 08 Presses during crossing
+PASS 09 Emergency from every phase
+PASS 10 Emergency release
+PASS 11 Stop from every phase
+PASS 12 Reset from every phase
+PASS 13 Simultaneous reset and request
+PASS 14 Demo sampled on phase entry
+PASS 15 Countdown rounding
+PASS 16 Late loop keeps full next phase
+PASS 17 Long-running clock
+PASS 18 Fault and shutdown
+PASS 19 Debounce and held buttons
+PASS 20 Held button on startup
+PASS 21 Simulation input stub
+PASS 22 Seven-segment packing
+PASS 23 Fake register integration
+PASS 24 Driver snapshot ABI and failures
+PASS 25 Hardware confirmation gate
+[SIMULATION      0 ms] START            IDLE       SW=0x000 LED=0x044 time=-1 pending=0
+[SIMULATION    100 ms] SHUTDOWN         SHUTDOWN   SW=0x000 LED=0x044 time=-2 pending=0
+PASS 26 CSV history
+[SIMULATION      0 ms] START            IDLE       SW=0x000 LED=0x044 time=-1 pending=0
+PASS 27 CSV failure fallback
+PASS 28 Mixed-input output invariants
+SUMMARY: 28 groups, 500153 checks, 0 failures. HOST TESTS; no physical board used.
+Standard RBF must be provided separately or already active.
+Overlay target /soc/base-fpga-region, firmware DE10_Standard_Computer.rbf, base 0xff200000, span 0x200000
+PASS LEDR: offset 0x0000, physical 0xff200000, PIO size 0x10
+PASS HEX3-0: offset 0x0020, physical 0xff200020, PIO size 0x10
+PASS HEX5-4: offset 0x0030, physical 0xff200030, PIO size 0x10
+PASS SWITCHES: offset 0x0040, physical 0xff200040, PIO size 0x10
+PASS KEYS: offset 0x0050, physical 0xff200050, PIO size 0x10
+Overlay target /soc/base-fpga-region, firmware swe350_mm.rbf, base 0xff200000, span 0x200000
+PASS LEDR: offset 0x3000, physical 0xff203000, PIO size 0x10
+PASS HEX3-0: offset 0x6000, physical 0xff206000, PIO size 0x10
+PASS HEX5-4: offset 0x7000, physical 0xff207000, PIO size 0x10
+PASS SWITCHES: offset 0x4000, physical 0xff204000, PIO size 0x10
+PASS KEYS: offset 0x5000, physical 0xff205000, PIO size 0x10
+PASS CLI ['--help']
+PASS CLI ['--show-map']
+PASS CLI ['--show-map']
+PASS CLI ['--show-map']
+PASS CLI ['--show-map']
+PASS CLI ['--show-map']
+PASS CLI []
+PASS CLI ['--hardware']
+PASS CLI ['--simulate', '--key-driver']
+PASS CLI ['--hardware', '--key-driver']
+PASS CLI ['--simulate', '--hardware', '--map-confirmed']
+PASS CLI ['--simulate', '--seconds', 'abc']
+PASS CLI ['--simulate', '--seconds', '-1']
+PASS CLI ['--simulate', '--seconds', '0']
+PASS raw inputs and repeated CSV append
+PASS preserve incompatible prior logs
+PASS complete executable crossing, emergency, reset, stop, CSV, and quit
+PASS SIGINT controlled shutdown
+PASS partial input line stays nonblocking
+PASS unwritable log reports error and continues
+SUMMARY: 20 host integration scenarios passed; no physical board used.
+PASS CLI ['--help']
+PASS CLI ['--show-map']
+PASS CLI ['--show-map']
+PASS CLI ['--show-map']
+PASS CLI ['--show-map']
+PASS CLI ['--show-map']
+PASS CLI []
+PASS CLI ['--hardware']
+PASS CLI ['--simulate', '--key-driver']
+PASS CLI ['--hardware', '--key-driver']
+PASS CLI ['--simulate', '--hardware', '--map-confirmed']
+PASS CLI ['--simulate', '--seconds', 'abc']
+PASS CLI ['--simulate', '--seconds', '-1']
+PASS CLI ['--simulate', '--seconds', '0']
+PASS raw inputs and repeated CSV append
+PASS preserve incompatible prior logs
+PASS complete executable crossing, emergency, reset, stop, CSV, and quit
+PASS SIGINT controlled shutdown
+PASS partial input line stays nonblocking
+PASS unwritable log reports error and continues
+SUMMARY: 20 host integration scenarios passed; no physical board used.
+Address and undefined behavior checks (leak detection disabled under tracing)
+CSV logging disabled: No such file or directory
+PASS 01 Startup outputs
+PASS 02 Enable and timer boundary
+PASS 03 Normal cycle
+PASS 04 Request waits for red
+PASS 05 Duplicate request
+PASS 06 Request at red deadline
+PASS 07 Walk and clearance
+PASS 08 Presses during crossing
+PASS 09 Emergency from every phase
+PASS 10 Emergency release
+PASS 11 Stop from every phase
+PASS 12 Reset from every phase
+PASS 13 Simultaneous reset and request
+PASS 14 Demo sampled on phase entry
+PASS 15 Countdown rounding
+PASS 16 Late loop keeps full next phase
+PASS 17 Long-running clock
+PASS 18 Fault and shutdown
+PASS 19 Debounce and held buttons
+PASS 20 Held button on startup
+PASS 21 Simulation input stub
+PASS 22 Seven-segment packing
+PASS 23 Fake register integration
+PASS 24 Driver snapshot ABI and failures
+PASS 25 Hardware confirmation gate
+[SIMULATION      0 ms] START            IDLE       SW=0x000 LED=0x044 time=-1 pending=0
+[SIMULATION    100 ms] SHUTDOWN         SHUTDOWN   SW=0x000 LED=0x044 time=-2 pending=0
+PASS 26 CSV history
+[SIMULATION      0 ms] START            IDLE       SW=0x000 LED=0x044 time=-1 pending=0
+PASS 27 CSV failure fallback
+PASS 28 Mixed-input output invariants
+SUMMARY: 28 groups, 500153 checks, 0 failures. HOST TESTS; no physical board used.

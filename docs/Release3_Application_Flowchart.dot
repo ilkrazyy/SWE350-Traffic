@@ -1,0 +1,28 @@
+// Main-loop flowchart for Release 3 hardware and host simulation.
+digraph Flow {
+  graph [bgcolor="white", nodesep=0.31, ranksep=0.31, pad=0.12];
+  node [shape=box, fontname="DejaVu Sans", fontsize=13, style="rounded,filled", fillcolor="#f4f6f9", color="#393939", margin="0.13,0.07"];
+  edge [fontname="DejaVu Sans", fontsize=11, color="#464646", arrowsize=0.7];
+  start [shape=oval, label="Validate options and open selected input path"];
+  idle [label="Write idle output and seed the key filter"];
+  stop [shape=diamond, label="Stop or error?"];
+  sample [label="Read time, switches and key snapshot"];
+  check [shape=diamond, label="I/O check?"];
+  raw [label="Print and log input changes"];
+  update [label="Debounce keys and apply state priorities\nUpdate LEDR and HEX and log events"];
+  wait [label="Wait about 10 ms"];
+  cleanup [shape=oval, label="Apply shutdown or fault output\nClose the mapping, driver and CSV"];
+  {rank=same; stop; cleanup}
+  {rank=same; raw; update}
+  start -> idle [label=" Open succeeded"];
+  start -> cleanup [label=" Open failed: close opened resources only"];
+  idle -> stop;
+  stop -> sample [label="No"];
+  stop -> cleanup [label="Yes"];
+  sample -> check [label="Sample read"];
+  sample -> cleanup [label="Read failed"];
+  check -> raw [label="Yes"];
+  check -> update [label="No"];
+  {raw update} -> wait;
+  wait -> stop [constraint=false];
+}

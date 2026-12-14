@@ -1,0 +1,35 @@
+HOST SIMULATION TRANSCRIPT - NO BOARD USED
+DE10 Traffic Signal Simulator Release 3 | SIMULATION - NO PHYSICAL I/O
+Keys register: active-high; HEX register: active-high; HEX output: enabled
+SIMULATION INPUT STUB: these commands supply fake switch and button values.
+Commands: run, stop, request, reset, demo on, demo off,
+          emergency on, emergency off, status, help, quit
+[SIMULATION      0 ms] START            IDLE       SW=0x000 LED=0x044 time=-1 pending=0
+[SIMULATION     60 ms] STATE            ALL_RED    SW=0x005 LED=0x044 time=1 pending=0
+STATUS ALL_RED    LEDR=0x044 countdown=1 phase=DEMO pending=0
+[SIMULATION   1062 ms] STATE            GREEN      SW=0x005 LED=0x041 time=2 pending=0
+STATUS GREEN      LEDR=0x041 countdown=2 phase=DEMO pending=0
+[SIMULATION   1112 ms] REQUEST          GREEN      SW=0x005 LED=0x051 time=2 pending=1
+STATUS GREEN      LEDR=0x051 countdown=2 phase=DEMO pending=1
+STATUS GREEN      LEDR=0x051 countdown=1 phase=DEMO pending=1
+[SIMULATION   3071 ms] STATE            YELLOW     SW=0x005 LED=0x052 time=1 pending=1
+STATUS YELLOW     LEDR=0x052 countdown=1 phase=DEMO pending=1
+[SIMULATION   4076 ms] STATE            ALL_RED    SW=0x005 LED=0x054 time=1 pending=1
+STATUS ALL_RED    LEDR=0x054 countdown=1 phase=DEMO pending=1
+[SIMULATION   5076 ms] STATE            WALK       SW=0x005 LED=0x00c time=3 pending=0
+STATUS WALK       LEDR=0x00c countdown=3 phase=DEMO pending=0
+STATUS WALK       LEDR=0x00c countdown=2 phase=DEMO pending=0
+STATUS WALK       LEDR=0x00c countdown=1 phase=DEMO pending=0
+[SIMULATION   8082 ms] STATE            CLEARANCE  SW=0x005 LED=0x044 time=1 pending=0
+STATUS CLEARANCE  LEDR=0x044 countdown=1 phase=DEMO pending=0
+[SIMULATION   9084 ms] STATE            GREEN      SW=0x005 LED=0x041 time=2 pending=0
+STATUS GREEN      LEDR=0x041 countdown=2 phase=DEMO pending=0
+[SIMULATION   9094 ms] STATE            EMERGENCY  SW=0x007 LED=0x064 time=-1 pending=0
+STATUS EMERGENCY  LEDR=0x064 countdown=-1 phase=DEMO pending=0
+[SIMULATION   9104 ms] STATE            ALL_RED    SW=0x005 LED=0x044 time=1 pending=0
+STATUS ALL_RED    LEDR=0x044 countdown=1 phase=DEMO pending=0
+[SIMULATION   9145 ms] RESET            ALL_RED    SW=0x005 LED=0x044 time=1 pending=0
+[SIMULATION   9145 ms] STATE            ALL_RED    SW=0x005 LED=0x044 time=1 pending=0
+[SIMULATION   9155 ms] STATE            IDLE       SW=0x004 LED=0x044 time=-1 pending=0
+STATUS IDLE       LEDR=0x044 countdown=-1 phase=DEMO pending=0
+[SIMULATION   9165 ms] SHUTDOWN         SHUTDOWN   SW=0x004 LED=0x044 time=-2 pending=0

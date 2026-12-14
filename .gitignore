@@ -1,0 +1,19 @@
+# Generated files are not source evidence.
+/build/
+/traffic_sim
+*.csv
+*.log
+__pycache__/
+/evidence/release1_history.bundle
+/evidence/source_history.txt
+/driver/*.ko
+/driver/*.o
+/driver/*.mod
+/driver/*.mod.c
+/driver/.*.cmd
+/driver/Module.symvers
+/driver/modules.order
+/driver/.tmp_versions/
+/evidence/release2_history.bundle
+/traffic_swe350
+/evidence/release3_history.bundle
