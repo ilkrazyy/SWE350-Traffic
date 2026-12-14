@@ -2,7 +2,9 @@ DE10 Traffic Signal Simulator | Kainoa Yee | SWE-350
 Milestone 4 • Embedded Application Release 3 • December 13, 2026
 
 Git repository URL: https://github.com/ilkrazyy/SWE350-Traffic
-Narrated screencast URL: [Insert your accessible video link]
+Hardware screencast (private, muted)
+https://github.com/ilkrazyy/SWE350-Traffic/blob/main/evidence/Milestone4Demo.mp4
+Offline copy: evidence/Milestone4Demo.mp4
 
 1. Build and identify the current board configuration
 Extract the ZIP and copy the whole de10_traffic_release3 directory to the
@@ -95,8 +97,7 @@ Do not run the example alongside the traffic application.
 5. Git history
   git clone -b main evidence/release3_history.bundle restored_release3
   git -C restored_release3 log --oneline -5
-The bundle is an offline repository. Add the hosted repository and video URLs
-above before submission. Submit the source ZIP, both Word reports and README.
+The bundle contains the offline project history.
 
 6. Review guide
   src/ and include/     HPS application and shared declarations

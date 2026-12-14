@@ -32,7 +32,7 @@ Follow the [board setup and recording instructions](README.txt) before accessing
 - [Automated tests](tests) and [host validation output](evidence/host_validation.txt)
 - [Screencast guide](SCREENCAST.txt)
 
-Physical board measurements and the narrated demonstration are pending. The simulation transcripts document host runs only.
+[Watch or download the muted hardware demonstration](evidence/Milestone4Demo.mp4). The [paired screenshots](evidence/frames) show the LCD, HEX countdown and terminal. The test plan reports measured hardware intervals separately from host tests.
 
 ## Optional DE10-Standard LCD
 
