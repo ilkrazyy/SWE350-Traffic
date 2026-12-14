@@ -160,7 +160,7 @@ static volatile uint32_t *map_page(int fd, off_t address)
 int lcd_start(int fd, bool simulate)
 {
     static const uint8_t setup[] = {LCD_OFF, 0xc8, 0x2f, 0x40, LCD_PAGE_CMD, LCD_COL_LOW, LCD_COL_HIGH};
-    glob_t drivers = {0};
+    glob_t drivers; memset(&drivers, 0, sizeof drivers);
     size_t i;
     int saved, status;
     if (simulate) { active = fake = true; return 0; }
