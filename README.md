@@ -4,6 +4,12 @@ SWE-350 Embedded Systems I · Milestone 4 · Release 3
 
 The ARM HPS reads switches and pushbuttons, advances the traffic controller and drives the LED and seven-segment outputs. A pedestrian request is served after an all-red interval. The controller also supports emergency override, reset and accelerated timing.
 
+## Milestone 4 submission
+
+Open [the hardware demonstration](evidence/Milestone4Demo.mp4) or download the MP4 from GitHub. The recording is muted. [Screenshots](evidence/frames) and host logs are available in this repository.
+
+In `SubmissionMilestone4.zip`, open `Milestone4Evidence/de10_traffic_release3/`. This folder corresponds to the repository root. The [technical design](docs/Technical_Design_Specification.docx), [test plan](docs/Test_Plan.docx) and [README](README.txt) are also provided separately for Halo.
+
 ## Build and test on Linux
 
 With GCC, GNU Make and Python 3.8 or later, run the following from the repository root.

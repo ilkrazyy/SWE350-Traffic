@@ -2,9 +2,14 @@ DE10 Traffic Signal Simulator | Kainoa Yee | SWE-350
 Milestone 4 • Embedded Application Release 3 • December 13, 2026
 
 Git repository URL: https://github.com/ilkrazyy/SWE350-Traffic
-Hardware screencast (private, muted)
+Hardware screencast (muted)
 https://github.com/ilkrazyy/SWE350-Traffic/blob/main/evidence/Milestone4Demo.mp4
-Offline copy: evidence/Milestone4Demo.mp4
+Open the video on GitHub or select Download raw file. The video and
+screenshots are online in the evidence folder, outside the ZIP.
+
+SubmissionMilestone4.zip contains Milestone4Evidence/de10_traffic_release3/.
+That folder corresponds to the GitHub repository root. The two reports
+are also included under docs/ and supplied separately in Halo.
 
 1. Build and identify the current board configuration
 Extract the ZIP and copy the whole de10_traffic_release3 directory to the
@@ -95,9 +100,8 @@ example's address map without installing its unfinished interrupt handler.
 Do not run the example alongside the traffic application.
 
 5. Git history
-  git clone -b main evidence/release3_history.bundle restored_release3
+  git clone https://github.com/ilkrazyy/SWE350-Traffic.git restored_release3
   git -C restored_release3 log --oneline -5
-The bundle contains the offline project history.
 
 6. Review guide
   src/ and include/     HPS application and shared declarations
@@ -105,29 +109,28 @@ The bundle contains the offline project history.
   fpga/                 Original swe350_mm RBF, DTS and DTBO, plus the new
                         standard DTS and DTBO. Standard RBF is external.
   fpga/reference/       Supplied address and interrupt headers
-  docs/                 Technical design, test plan and two editable DOT files
+  docs/                 Technical design, test plan and Word README
   tests/                C tests, Python CLI suite and overlay checker
-  evidence/             Test log, both simulation runs and offline Git bundle
+  evidence/             GitHub only. Hardware video, screenshots and host logs
 
 Use make verify on a native host with GCC, GNU Make and Python 3.8+.
 The two executable tests take about 20 seconds. The expected negative test
 prints "CSV logging disabled" for a missing directory. Check the summaries.
 The optional make sanitize requires sanitizer support in the host compiler.
-The DOT files are editable Graphviz source. For example:
-  dot -Tpng docs/Release3_System_Design.dot -o system.png
+
 
 7. Optional LCD on the FPGA Academy DE10-Standard
 Use the physical LCD only if SPI0 and the LCD pins are available for this
 program. Stop other LCD demos first. No firmware changes are required.
-From the newly extracted directory run:
-  make clean && make all test
-  ./traffic_sim --hardware --map-confirmed --lcd --log lcd_board.csv
+Use the APP selected in section 1 in the same shell.
+  make clean && make all legacy test
+  "$APP" --hardware --map-confirmed --lcd --log lcd_board.csv
 
 For a terminal-only preview use ./traffic_sim --simulate --lcd instead.
 The standard FPGA HEX1 and HEX0 countdown stays active. LCD messages change
 on phase changes and KEY0 requests. WAIT means a request is queued. Only
 WALK / CROSS NOW permits a new crossing in this classroom simulation.
-RED / FINISH ONLY is the clearance interval. See docs/Recording_Guide.docx.
+RED / FINISH ONLY is the clearance interval. See SCREENCAST.txt.
 
 If the LCD reports busy, do not unload active kernel drivers. Omit --lcd
 to run the original demonstration. Check for an SPI driver with:
