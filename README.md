@@ -1,0 +1,35 @@
+# DE10 Traffic Signal Simulator
+
+SWE-350 Embedded Systems I · Milestone 4 · Release 3
+
+The ARM HPS reads switches and pushbuttons, advances the traffic controller and drives the LED and seven-segment outputs. A pedestrian request is served after an all-red interval. The controller also supports emergency override, reset and accelerated timing.
+
+## Build and test on Linux
+
+With GCC, GNU Make and Python 3.8 or later, run the following from the repository root.
+
+```sh
+make clean
+make verify
+./traffic_sim --simulate --log host.csv
+```
+
+Try `demo on`, then `run`. When GREEN appears, enter `request` and watch the crossing. Enter `quit` to stop.
+
+## Run on the DE10-Standard
+
+Follow the [board setup and recording instructions](README.txt) before accessing registers. Check the active firmware using `sh check_board.sh` after building both executables.
+
+| Loaded firmware | Build | Executable |
+| --- | --- | --- |
+| DE10_Standard_Computer.rbf (external) | make all | traffic_sim |
+| swe350_mm.rbf (included) | make legacy | traffic_swe350 |
+
+## Project materials
+
+- [Technical design](docs/Technical_Design_Specification.docx) and [test plan](docs/Test_Plan.docx)
+- [Source](src), [headers](include), [optional driver](driver) and [FPGA files](fpga)
+- [Automated tests](tests) and [host validation output](evidence/host_validation.txt)
+- [Screencast guide](SCREENCAST.txt)
+
+Physical board measurements and the narrated demonstration are pending. The simulation transcripts document host runs only.
