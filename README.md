@@ -1,14 +1,16 @@
 # DE10 Traffic Signal Simulator
 
-SWE-350 Embedded Systems I · Milestone 4 · Release 3
+SWE-350 Embedded Systems I · Milestone 5 · Release 4
 
 The ARM HPS reads switches and pushbuttons, advances the traffic controller and drives the LED and seven-segment outputs. A pedestrian request is served after an all-red interval. The controller also supports emergency override, reset and accelerated timing.
 
-## Milestone 4 submission
+## Milestone 5 submission
 
-**[Watch the Milestone 4 screencast on Google Drive](https://drive.google.com/file/d/1jE2Rz9_J0Spjd-JfpICjgg8GkrSO8BL7/view?usp=sharing)**
+**[Watch the Milestone 5 screencast on Google Drive](https://drive.google.com/file/d/14SdUsaZzLFqRKIlnHV8k15WbRuswuMkx/view?usp=sharing)** (12:13)
 
-In `SubmissionMilestone4.zip`, open `Milestone4Evidence/de10_traffic_release3/`. This folder corresponds to the repository root. The [technical design](docs/Technical_Design_Specification.docx), [test plan](docs/Test_Plan.docx) and [README](README.txt) are also provided separately for Halo.
+The presentation covers the project, implemented features, embedded design and source code. The [DE10 demonstration](https://drive.google.com/file/d/14SdUsaZzLFqRKIlnHV8k15WbRuswuMkx/view?usp=sharing&t=649) begins at 10:49.
+
+The final submission uses the same controller and FPGA interface as Milestone 4. The source headers and program banner retain the Release 3 name. Extract `Milestone5Code.zip` and open `de10_traffic_release3/` to run the commands below. Halo includes the final design report, test plan and README separately.
 
 ## Build and test on Linux
 
@@ -31,14 +33,14 @@ Follow the [board setup and recording instructions](README.txt) before accessing
 | DE10_Standard_Computer.rbf (external) | make all | traffic_sim |
 | swe350_mm.rbf (included) | make legacy | traffic_swe350 |
 
-## Project materials
+## Repository materials
 
-- [Technical design](docs/Technical_Design_Specification.docx) and [test plan](docs/Test_Plan.docx)
+- Milestone 4 archive — [technical design](docs/Technical_Design_Specification.docx) and [test plan](docs/Test_Plan.docx)
 - [Source](src), [headers](include), [optional driver](driver) and [FPGA files](fpga)
 - [Automated tests](tests) and [host validation output](evidence/host_validation.txt)
 - [Screencast guide](SCREENCAST.txt)
 
-The [original muted hardware clip](evidence/Milestone4Demo.mp4) is retained for the timestamps in the test plan. The [paired screenshots](evidence/frames) show the LCD, HEX countdown and terminal. The test plan reports measured hardware intervals separately from host tests.
+The [original muted hardware clip](evidence/Milestone4Demo.mp4) is retained for the timestamps in the original test plan. The [paired screenshots](evidence/frames) show the LCD, HEX countdown and terminal. The test plan reports measured hardware intervals separately from host tests.
 
 ## Optional DE10-Standard LCD
 
