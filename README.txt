@@ -1,13 +1,14 @@
 DE10 Traffic Signal Simulator | Kainoa Yee | SWE-350
-Milestone 4 • Embedded Application Release 3 • December 13, 2026
+Milestone 5 • Embedded Application Release 4 • December 18, 2026
 
 Git repository URL: https://github.com/ilkrazyy/SWE350-Traffic
-Milestone 4 screencast
-https://drive.google.com/file/d/1jE2Rz9_J0Spjd-JfpICjgg8GkrSO8BL7/view?usp=sharing
+Milestone 5 presentation, code walkthrough and DE10 demonstration
+https://drive.google.com/file/d/14SdUsaZzLFqRKIlnHV8k15WbRuswuMkx/view?usp=sharing
 
-SubmissionMilestone4.zip contains Milestone4Evidence/de10_traffic_release3/.
-That folder corresponds to the GitHub repository root. The two reports
-are also included under docs/ and supplied separately in Halo.
+Milestone5Code.zip contains de10_traffic_release3/. The application and FPGA
+interface are unchanged from Milestone 4, so the Release 3 name remains in
+the source and program banner. The final design report and test plan are
+submitted separately in Halo. The reports in docs/ are earlier versions.
 
 1. Build and identify the current board configuration
 Extract the ZIP and copy the whole de10_traffic_release3 directory to the
